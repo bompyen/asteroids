@@ -36,29 +36,33 @@ def main():
     while True:
         log_state()
 
-        screen.fill("black")
-        #player.draw(screen)
-        
-        for obj in drawable:
-            obj.draw(screen)
-
-        updatable.update(dt)    
-
-        for rock in asteroids:
-            if rock.collides_with(player):
-                log_event("player_hit")
-                print("Game over!")
-                sys.exit()
-            else:
-                continue
-            
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+            
+        updatable.update(dt)
+
         
+
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    asteroid.split()
+                    shot.kill()
+                    log_event("asteroid_shot")
+
+        screen.fill("black")
+
+        for obj in drawable:
+            obj.draw(screen)
 
 
         pygame.display.flip()
+
         dt = game_clock.tick(60)/1000
         
 if __name__ == "__main__":
