@@ -15,8 +15,8 @@ def main():
     dt = 0
     player = Player(x = SCREEN_WIDTH/2, y=SCREEN_HEIGHT/2)
 
-    updatable = pygame.sprite.group()
-    drawable = pygame.sprite.group()
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
     Player.containers = (updatable, drawable)
     
     
